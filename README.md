@@ -366,3 +366,7 @@ Each route carries `contract_sha256`, a digest of the reviewed schemas. A schedu
 
 - [Official MCP Registry](https://github.com/modelcontextprotocol/registry)
 - [GitHub Actions workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+
+## License
+
+[MIT](LICENSE)
