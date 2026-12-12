@@ -1,0 +1,370 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Enterprise MCP registry record",
+  "$defs": {
+    "Agent": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "Agent"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "owner": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "enum": [
+            "dev",
+            "prod"
+          ]
+        },
+        "principal": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "owner",
+        "description",
+        "environment",
+        "principal"
+      ],
+      "additionalProperties": false
+    },
+    "Gateway": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "Gateway"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "owner": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "enum": [
+            "dev",
+            "prod"
+          ]
+        },
+        "endpoint": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "transport": {
+          "enum": [
+            "streamable-http"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "owner",
+        "description",
+        "environment",
+        "endpoint",
+        "transport"
+      ],
+      "additionalProperties": false
+    },
+    "MCPServer": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "MCPServer"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "owner": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transport": {
+          "enum": [
+            "streamable-http"
+          ]
+        },
+        "deployments": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "dev": {
+              "$ref": "#/$defs/Deployment"
+            },
+            "prod": {
+              "$ref": "#/$defs/Deployment"
+            }
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "owner",
+        "description",
+        "transport",
+        "deployments"
+      ],
+      "additionalProperties": false
+    },
+    "API": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "API"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "owner": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contract_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "authentication": {
+          "enum": [
+            "oauth2-workload-identity",
+            "api-key"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "owner",
+        "description",
+        "contract_url",
+        "authentication"
+      ],
+      "additionalProperties": false
+    },
+    "Tool": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "Tool"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "owner": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "server": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "api": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+        },
+        "operation": {
+          "enum": [
+            "read",
+            "write"
+          ]
+        },
+        "data_classification": {
+          "enum": [
+            "public",
+            "internal",
+            "restricted"
+          ]
+        },
+        "environments": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "dev",
+              "prod"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "contract": {
+          "type": "string",
+          "pattern": "^contracts/[a-z][a-z0-9-]*[.]json$"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "owner",
+        "description",
+        "server",
+        "api",
+        "name",
+        "operation",
+        "data_classification",
+        "environments",
+        "contract"
+      ],
+      "additionalProperties": false
+    },
+    "Grant": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "Grant"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "owner": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "tool": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "environment": {
+          "enum": [
+            "dev",
+            "prod"
+          ]
+        },
+        "via": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "requires_approval": {
+          "type": "boolean"
+        },
+        "rate_limit": {
+          "type": "object",
+          "properties": {
+            "requests_per_minute": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "requests_per_minute"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "owner",
+        "description",
+        "agent",
+        "tool",
+        "environment",
+        "via",
+        "requires_approval",
+        "rate_limit"
+      ],
+      "additionalProperties": false
+    },
+    "Deployment": {
+      "type": "object",
+      "properties": {
+        "endpoint": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "image": {
+          "type": "string",
+          "pattern": "^[^\\s@]+@sha256:[a-f0-9]{64}$"
+        },
+        "approval": {
+          "enum": [
+            "pending",
+            "approved",
+            "retired"
+          ]
+        },
+        "allow_direct": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "endpoint",
+        "image",
+        "approval",
+        "allow_direct"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Agent"
+    },
+    {
+      "$ref": "#/$defs/Gateway"
+    },
+    {
+      "$ref": "#/$defs/MCPServer"
+    },
+    {
+      "$ref": "#/$defs/API"
+    },
+    {
+      "$ref": "#/$defs/Tool"
+    },
+    {
+      "$ref": "#/$defs/Grant"
+    }
+  ]
+}

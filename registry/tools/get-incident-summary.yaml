@@ -1,0 +1,11 @@
+kind: Tool
+id: get-incident-summary
+owner: incident-management
+description: Returns the severity and current state of one incident.
+server: incidents-mcp
+api: incidents-api
+name: get_incident_summary
+operation: read
+data_classification: internal
+environments: [dev, prod]
+contract: contracts/get-incident-summary.json

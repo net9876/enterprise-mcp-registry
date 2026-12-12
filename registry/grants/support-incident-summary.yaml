@@ -1,0 +1,11 @@
+kind: Grant
+id: support-incident-summary
+owner: support-engineering
+description: Permits the production support agent to read incident summaries.
+agent: support-agent
+tool: get-incident-summary
+environment: prod
+via: prod-internal
+requires_approval: false
+rate_limit:
+  requests_per_minute: 20

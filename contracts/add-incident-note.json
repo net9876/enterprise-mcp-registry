@@ -1,0 +1,17 @@
+{
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "incident_id": {"type": "string", "pattern": "^INC-[0-9]{4,12}$"},
+      "note": {"type": "string", "minLength": 1, "maxLength": 500}
+    },
+    "required": ["incident_id", "note"],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {"note_id": {"type": "string"}},
+    "required": ["note_id"],
+    "additionalProperties": false
+  }
+}

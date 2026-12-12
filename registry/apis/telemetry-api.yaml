@@ -1,0 +1,6 @@
+kind: API
+id: telemetry-api
+owner: platform-observability
+description: Aggregated service telemetry.
+contract_url: https://contracts.example.invalid/openapi/telemetry.json
+authentication: oauth2-workload-identity

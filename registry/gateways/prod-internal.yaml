@@ -1,0 +1,7 @@
+kind: Gateway
+id: prod-internal
+owner: platform-engineering
+description: Production gateway for internal agents.
+environment: prod
+endpoint: https://mcp.prod.example.invalid/mcp
+transport: streamable-http

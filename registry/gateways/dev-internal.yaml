@@ -1,0 +1,7 @@
+kind: Gateway
+id: dev-internal
+owner: platform-engineering
+description: Development gateway for internal integration tests.
+environment: dev
+endpoint: https://mcp.dev.example.invalid/mcp
+transport: streamable-http

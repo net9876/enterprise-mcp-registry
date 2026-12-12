@@ -1,0 +1,6 @@
+kind: API
+id: incidents-api
+owner: incident-management
+description: Incident state and operator notes.
+contract_url: https://contracts.example.invalid/openapi/incidents.json
+authentication: oauth2-workload-identity

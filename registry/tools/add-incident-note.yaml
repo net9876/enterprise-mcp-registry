@@ -1,0 +1,11 @@
+kind: Tool
+id: add-incident-note
+owner: incident-management
+description: Adds an operator note to a development incident.
+server: incidents-mcp
+api: incidents-api
+name: add_incident_note
+operation: write
+data_classification: internal
+environments: [dev]
+contract: contracts/add-incident-note.json

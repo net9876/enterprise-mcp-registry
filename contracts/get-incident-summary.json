@@ -1,0 +1,18 @@
+{
+  "inputSchema": {
+    "type": "object",
+    "properties": {"incident_id": {"type": "string", "pattern": "^INC-[0-9]{4,12}$"}},
+    "required": ["incident_id"],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "incident_id": {"type": "string"},
+      "status": {"enum": ["open", "mitigated", "resolved"]},
+      "severity": {"enum": ["SEV1", "SEV2", "SEV3"]}
+    },
+    "required": ["incident_id", "status", "severity"],
+    "additionalProperties": false
+  }
+}

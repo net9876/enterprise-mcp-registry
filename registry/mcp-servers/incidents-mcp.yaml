@@ -1,0 +1,16 @@
+kind: MCPServer
+id: incidents-mcp
+owner: incident-management
+description: Adapts the Incidents REST API to MCP.
+transport: streamable-http
+deployments:
+  dev:
+    endpoint: https://incidents-mcp.dev.example.invalid/mcp
+    image: registry.example.invalid/mcp/incidents@sha256:1111111111111111111111111111111111111111111111111111111111111111
+    approval: approved
+    allow_direct: false
+  prod:
+    endpoint: https://incidents-mcp.prod.example.invalid/mcp
+    image: registry.example.invalid/mcp/incidents@sha256:2222222222222222222222222222222222222222222222222222222222222222
+    approval: approved
+    allow_direct: false

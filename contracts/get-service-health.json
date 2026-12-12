@@ -1,0 +1,14 @@
+{
+  "inputSchema": {
+    "type": "object",
+    "properties": {"service": {"type": "string", "pattern": "^[a-z0-9-]{1,60}$"}},
+    "required": ["service"],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {"state": {"enum": ["healthy", "degraded", "unavailable"]}},
+    "required": ["state"],
+    "additionalProperties": false
+  }
+}

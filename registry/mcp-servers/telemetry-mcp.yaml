@@ -1,0 +1,16 @@
+kind: MCPServer
+id: telemetry-mcp
+owner: platform-observability
+description: Exposes a constrained service health lookup.
+transport: streamable-http
+deployments:
+  dev:
+    endpoint: https://telemetry-mcp.dev.example.invalid/mcp
+    image: registry.example.invalid/mcp/telemetry@sha256:3333333333333333333333333333333333333333333333333333333333333333
+    approval: approved
+    allow_direct: true
+  prod:
+    endpoint: https://telemetry-mcp.prod.example.invalid/mcp
+    image: registry.example.invalid/mcp/telemetry@sha256:4444444444444444444444444444444444444444444444444444444444444444
+    approval: pending
+    allow_direct: false

@@ -1,0 +1,11 @@
+kind: Tool
+id: get-service-health
+owner: platform-observability
+description: Returns the aggregated health state of a service.
+server: telemetry-mcp
+api: telemetry-api
+name: get_service_health
+operation: read
+data_classification: internal
+environments: [dev]
+contract: contracts/get-service-health.json

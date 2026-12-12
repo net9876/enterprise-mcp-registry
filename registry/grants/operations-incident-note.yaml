@@ -1,0 +1,11 @@
+kind: Grant
+id: operations-incident-note
+owner: platform-operations
+description: Permits a development write after approval of the exact action.
+agent: operations-agent
+tool: add-incident-note
+environment: dev
+via: dev-internal
+requires_approval: true
+rate_limit:
+  requests_per_minute: 5

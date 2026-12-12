@@ -1,0 +1,6 @@
+kind: Agent
+id: operations-agent
+owner: platform-operations
+description: Reads service health and previews incident updates in development.
+environment: dev
+principal: spiffe://example.invalid/dev/agents/operations

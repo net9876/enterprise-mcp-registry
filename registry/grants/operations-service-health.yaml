@@ -1,0 +1,11 @@
+kind: Grant
+id: operations-service-health
+owner: platform-operations
+description: Permits the development agent to call health checks directly.
+agent: operations-agent
+tool: get-service-health
+environment: dev
+via: direct
+requires_approval: false
+rate_limit:
+  requests_per_minute: 30

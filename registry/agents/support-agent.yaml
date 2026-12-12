@@ -1,0 +1,6 @@
+kind: Agent
+id: support-agent
+owner: support-engineering
+description: Provides incident status to the support team.
+environment: prod
+principal: spiffe://example.invalid/prod/agents/support
